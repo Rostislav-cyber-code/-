@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Грузар - Вантажні перевезення Київ | Недорого 24/7</title>
+    <meta name="description" content="Швидкі та недорогі вантажні перевезення по Києву та Україні. Вантажники, бус, Газель, фура. Подача 30 хвилин. Досвід 15 років. Працюємо 24/7.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Шапка -->
+    <header class="header">
+        <div class="container header-inner">
+            <div class="logo">ГРУЗ<span>АР</span></div>
+            <div class="contact-info">
+                <a href="tel:0501827210" class="phone">050 182 72 10</a>
+                <a href="tel:0688381408" class="phone">068 838 14 08</a>
+                <span class="status">Працюємо 24/7 • Досвід роботи 15 років</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Главный экран -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Вантажні перевезення <br><span>по Києву та Україні</span></h1>
+            <p>Швидка подача від 30 хвилин. Великий автопарк. Вантажники з досвідом. Доступні ціни без прихованих платежів.</p>
+            <a href="#calc" class="btn btn-primary">Розрахувати вартість</a>
+        </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section class="features container">
+        <div class="feature-card">
+            <div class="icon">⚡</div>
+            <h3>Швидка подача</h3>
+            <p>Машина приїде через 30 хвилин після замовлення.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">💰</div>
+            <h3>Доступна ціна</h3>
+            <p>Найнижчі ціни на перевезення у Києві.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">🏆</div>
+            <h3>15 років досвіду</h3>
+            <p>Перевозимо вантажі з 2011 року. Надійно та безпечно.</p>
+        </div>
+    </section>
+
+    <!-- Калькулятор -->
+    <section class="calc-section" id="calc">
+        <div class="container">
+            <h2 class="section-title">Розрахунок вартості</h2>
+            <div class="calc-box">
+                <div class="calc-form">
+                    <label>Оберіть автомобіль:</label>
+                    <select id="car-select" onchange="updatePrice()">
+                        <option value="500">Вантажний бус 2 метри (500 грн/год)</option>
+                        <option value="500">Вантажний бус 3 метри (500 грн/год)</option>
+                        <option value="600">Вантажний бус 4 метри (600 грн/год)</option>
+                        <option value="700">Газель 4 метри (700 грн/год)</option>
+                        <option value="800">3 тонни (800 грн/год)</option>
+                        <option value="1300">5 тонн (1300 грн/год)</option>
+                        <option value="1600">10 тонн (1600 грн/год)</option>
+                    </select>
+
+                    <label>Тривалість (годин):</label>
+                    <input type="number" id="hours-input" value="2" min="2" max="24" oninput="updatePrice()">
+
+                    <label>Додатково:</label>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="loaders" onchange="updatePrice()">
+                        <label for="loaders">Вантажники (300 грн/год)</label>
+                    </div>
+
+                    <div class="total-price">
+                        Орієнтовна вартість: <br>
+                        <span id="total-cost">1000</span> грн
+                    </div>
+                    <p class="calc-note">* Мінімальне замовлення 2 години + подача. Точну ціну уточнюйте у менеджера.</p>
+                </div>
+                <div class="calc-image">
+                    <div class="truck-placeholder">🚚</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Список машин -->
+    <section class="fleet container">
+        <h2 class="section-title">Наш автопарк</h2>
+        
+        <div class="fleet-filters">
+            <button class="filter-btn active" onclick="filterCars('all')">Всі машини</button>
+            <button class="filter-btn" onclick="filterCars('bus')">Буси</button>
+            <button class="filter-btn" onclick="filterCars('truck')">Вантажівки</button>
+            <button class="filter-btn" onclick="filterCars('open')">Відкриті</button>
+        </div>
+
+        <div class="fleet-grid" id="fleet-grid">
+            <!-- Карточки будут генерироваться через JS -->
+        </div>
+    </section>
+
+    <!-- Форма заказа -->
+    <section class="order-section">
+        <div class="container">
+            <h2 class="section-title">Залишити заявку</h2>
+            <p class="order-sub">Менеджер зв'яжеться з вами протягом 5 хвилин</p>
+            
+            <form class="order-form" action="https://formspree.io/f/ваш_id" method="POST" id="orderForm">
+                <input type="text" name="name" placeholder="Ваше ім'я" required>
+                <input type="tel" name="phone" placeholder="Номер телефону" required>
+                <input type="text" name="details" placeholder="Деталі замовлення (звідки, куди, що везти)">
+                <input type="text" name="_gotcha" style="display:none">
+                <button type="submit" class="btn btn-primary">Відправити</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq container">
+        <h2 class="section-title">Часті запитання</h2>
+        <div class="faq-item">
+            <div class="faq-q">Якою буде вартість перевезення?</div>
+            <div class="faq-a">Тарифи вказані на сайті. Починаються від 400 грн/год. Точну вартість менеджер прорахує індивідуально.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">Які вантажі ви перевозите?</div>
+            <div class="faq-a">Ми перевозимо майже будь-які вантажі, окрім небезпечних, заборонених та великих тварин.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">Чи працюєте ви вночі?</div>
+            <div class="faq-a">Так, ми працюємо цілодобово 24/7, без перерв на свята та вихідні.</div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <div class="logo">ГРУЗ<span>АР</span></div>
+            <p>Вантажні перевезення з досвідом 15 років. Працюємо 24/7.</p>
+            <div class="footer-phones">
+                <a href="tel:0501827210">050 182 72 10</a> | <a href="tel:0688381408">068 838 14 08</a>
+            </div>
+            <p style="margin-top: 10px; font-size: 12px;">© 2026 Всі права захищені.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
